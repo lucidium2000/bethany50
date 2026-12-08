@@ -150,6 +150,8 @@
 <script>
   // ⬇️ Phone number RSVPs are texted to (digits only, with country code, e.g. 15551234567)
   const PHONE = "+19199494418";
+  // ⬇️ Google Apps Script web app URL (ends in /exec). Leave empty to skip saving.
+  const SHEET_URL = "";
 
   const $ = (id) => document.getElementById(id);
   const count = $("count");
@@ -177,14 +179,34 @@
       msg += "Can't make it";
     }
     if (note) msg += "\nNote: " + note;
-    return { msg };
+    const data = {
+      name,
+      coming: coming === "yes" ? "Yes" : "No",
+      people: coming === "yes" ? Math.max(1, +count.value || 1) : 0,
+      night: coming === "yes" ? night.value : "",
+      note,
+    };
+    return { msg, data };
+  }
+
+  function saveToSheet(data) {
+    if (!SHEET_URL) return;
+    // text/plain-style form body + no-cors avoids a CORS preflight; keepalive lets it
+    // finish even while the phone switches over to the Messages app.
+    fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      body: new URLSearchParams(data),
+    }).catch(() => {});
   }
 
   $("rsvp").addEventListener("submit", (e) => {
     e.preventDefault();
-    const { msg, error } = buildMessage();
+    const { msg, data, error } = buildMessage();
     $("err").textContent = error || "";
     if (error) return;
+    saveToSheet(data);
     $("preview").textContent = msg;
     $("preview").classList.add("show");
     $("copy").classList.remove("hide");
