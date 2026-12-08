@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bethany's 50th 🎉 RSVP</title>
+<meta property="og:title" content="Bethany's 50th Birthday Dinner 🎉">
+<meta property="og:description" content="Dinner at Brewery Bavana: Sat Jan 2 or Sun Jan 3. Tap to RSVP!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<style>
+  :root {
+    --bg: #fbf6ee;
+    --card: #ffffff;
+    --ink: #2b2420;
+    --muted: #7a6d63;
+    --accent: #b5482f;
+    --accent-soft: #f6e3dc;
+    --gold: #c99a3b;
+    --line: #eadfd3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { text-align: center; margin-bottom: 24px; }
+  .eyebrow {
+    letter-spacing: .18em; text-transform: uppercase;
+    font-size: 12px; color: var(--gold); font-weight: 700;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px; line-height: 1.1; margin: 8px 0 6px;
+  }
+  h1 .fifty { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  }
+  .details { display: grid; gap: 10px; }
+  .row { display: flex; gap: 12px; align-items: flex-start; }
+  .row .ic { font-size: 20px; width: 26px; text-align: center; }
+  .row b { display: block; }
+  .row span { color: var(--muted); font-size: 15px; }
+  h2 { font-size: 18px; margin: 0 0 14px; }
+  label.field { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 15px; }
+  label.field:first-of-type { margin-top: 0; }
+  input[type=text], input[type=number], textarea {
+    width: 100%; font: inherit; font-size: 16px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fffdfa; color: var(--ink);
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  textarea { min-height: 70px; resize: vertical; }
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    cursor: pointer; background: #fffdfa;
+  }
+  .choice input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .choice small { display: block; color: var(--muted); font-size: 13px; }
+  .stepper { display: flex; align-items: center; gap: 10px; }
+  .stepper button {
+    width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fffdfa; font-size: 22px; color: var(--ink); cursor: pointer;
+  }
+  .stepper input { width: 70px; text-align: center; }
+  .send {
+    display: block; width: 100%; margin-top: 20px;
+    background: var(--accent); color: #fff; border: 0; border-radius: 12px;
+    padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer;
+  }
+  .send:active { transform: translateY(1px); }
+  .err { color: var(--accent); font-size: 14px; margin-top: 10px; min-height: 1em; }
+  .preview {
+    display: none; margin-top: 16px; padding: 14px; border-radius: 10px;
+    background: #f4efe8; font-size: 14px; white-space: pre-wrap;
+  }
+  .preview.show { display: block; }
+  .copy { margin-top: 10px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .hide { display: none; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">You're invited</div>
+    <h1>Bethany turns <span class="fifty">50</span> 🎉</h1>
+    <p class="sub">Help us celebrate with dinner, drinks, and good friends.</p>
+  </header>
+
+  <section class="card details">
+    <div class="row"><div class="ic">🍺</div><div><b>Brewery Bavana</b><span>Dinner, evening (time to be confirmed)</span></div></div>
+    <div class="row"><div class="ic">📅</div><div><b>Saturday, Jan 2 <i>or</i> Sunday, Jan 3</b><span>We're picking the night that works for the most people</span></div></div>
+    <div class="row"><div class="ic">⏰</div><div><b>Please reply by Friday, Dec 12</b><span>So we can lock in the reservation</span></div></div>
+  </section>
+
+  <form class="card" id="rsvp" novalidate>
+    <h2>RSVP</h2>
+
+    <label class="field" for="name">Your name(s)</label>
+    <input type="text" id="name" placeholder="e.g. Matt & Emily" autocomplete="name">
+
+    <label class="field">Can you make it?</label>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="coming" value="yes" checked> <div>Yes, we'll be there! 🥳</div></label>
+      <label class="choice"><input type="radio" name="coming" value="no"> <div>Sorry, can't make it 😢</div></label>
+    </div>
+
+    <div id="yesPart">
+      <label class="field" for="count">How many people (including kids)?</label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Fewer">−</button>
+        <input type="number" id="count" value="2" min="1" max="12" inputmode="numeric">
+        <button type="button" id="plus" aria-label="More">+</button>
+      </div>
+
+      <label class="field">Which night works?</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="night" value="Either night works"> <div>Either night 👍<small>Easiest for us to plan around!</small></div></label>
+        <label class="choice"><input type="radio" name="night" value="Saturday Jan 2 only"> <div>Saturday, Jan 2 only</div></label>
+        <label class="choice"><input type="radio" name="night" value="Sunday Jan 3 only"> <div>Sunday, Jan 3 only</div></label>
+        <label class="choice"><input type="radio" name="night" value="Prefer Saturday, but Sunday OK"> <div>Prefer Saturday, Sunday OK</div></label>
+        <label class="choice"><input type="radio" name="night" value="Prefer Sunday, but Saturday OK"> <div>Prefer Sunday, Saturday OK</div></label>
+      </div>
+    </div>
+
+    <label class="field" for="note">Anything else? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+    <textarea id="note" placeholder="Dietary needs, kids' ages, a birthday wish for Bethany…"></textarea>
+
+    <button type="submit" class="send">📱 Send my RSVP by text</button>
+    <div class="err" id="err" role="alert"></div>
+
+    <div class="preview" id="preview"></div>
+    <button type="button" class="copy hide" id="copy">Copy message</button>
+  </form>
+
+  <footer>Tapping the button opens your Messages app with your RSVP filled in. Just hit send!</footer>
+</main>
+
+<script>
+  // ⬇️ Phone number RSVPs are texted to (digits only, with country code, e.g. 15551234567)
+  const PHONE = "PHONE_NUMBER_HERE";
+
+  const $ = (id) => document.getElementById(id);
+  const count = $("count");
+  $("minus").onclick = () => { count.value = Math.max(1, (+count.value || 1) - 1); };
+  $("plus").onclick  = () => { count.value = Math.min(12, (+count.value || 0) + 1); };
+
+  document.querySelectorAll('input[name=coming]').forEach(r =>
+    r.addEventListener("change", () => {
+      $("yesPart").classList.toggle("hide", r.value === "no" && r.checked);
+    })
+  );
+
+  function buildMessage() {
+    const name = $("name").value.trim();
+    const coming = document.querySelector('input[name=coming]:checked').value;
+    const night = document.querySelector('input[name=night]:checked');
+    const note = $("note").value.trim();
+    if (!name) return { error: "Please add your name." };
+    let msg = "🎂 RSVP for Bethany's 50th\n" + name + ": ";
+    if (coming === "yes") {
+      if (!night) return { error: "Please pick which night works." };
+      const n = Math.max(1, +count.value || 1);
+      msg += "YES, " + n + (n === 1 ? " person" : " people") + "\nNight: " + night.value;
+    } else {
+      msg += "Can't make it";
+    }
+    if (note) msg += "\nNote: " + note;
+    return { msg };
+  }
+
+  $("rsvp").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const { msg, error } = buildMessage();
+    $("err").textContent = error || "";
+    if (error) return;
+    $("preview").textContent = msg;
+    $("preview").classList.add("show");
+    $("copy").classList.remove("hide");
+    // "?&body=" works on both iPhone and Android
+    window.location.href = "sms:" + PHONE + "?&body=" + encodeURIComponent(msg);
+  });
+
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("preview").textContent);
+      $("copy").textContent = "Copied ✓";
+    } catch { $("copy").textContent = "Select the text above to copy"; }
+  };
+</script>
+</body>
+</html>
