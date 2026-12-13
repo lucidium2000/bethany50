@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bethany's 50th 🎉 RSVP</title>
-<meta property="og:title" content="Bethany's 50th Birthday Dinner 🎉">
-<meta property="og:description" content="Dinner at Brewery Bavana: Sat Jan 2 or Sun Jan 3. Tap to RSVP!">
+<meta property="og:title" content="Bethany's 50th Birthday Party 🎉">
+<meta property="og:description" content="Backyard party at our place, Saturday Jan 2. Tap to RSVP!">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
 <style>
   :root {
@@ -95,13 +95,13 @@
   <header>
     <div class="eyebrow">You're invited</div>
     <h1>Bethany turns <span class="fifty">50</span> 🎉</h1>
-    <p class="sub">Help us celebrate with dinner, drinks, and good friends.</p>
+    <p class="sub">Help us celebrate with food off the grill, drinks, and good friends.</p>
   </header>
 
   <section class="card details">
-    <div class="row"><div class="ic">🍺</div><div><b>Brewery Bavana</b><span>Dinner, evening (time to be confirmed)</span></div></div>
-    <div class="row"><div class="ic">📅</div><div><b>Saturday, Jan 2 <i>or</i> Sunday, Jan 3</b><span>We're picking the night that works for the most people</span></div></div>
-    <div class="row"><div class="ic">⏰</div><div><b>Please reply by Friday, Dec 12</b><span>So we can lock in the reservation</span></div></div>
+    <div class="row"><div class="ic">🔥</div><div><b>Cookout at our house</b><span>Kids very welcome! Dress warm, we'll have a fire going</span></div></div>
+    <div class="row"><div class="ic">📅</div><div><b>Saturday, January 2</b><span>Time coming soon</span></div></div>
+    <div class="row"><div class="ic">⏰</div><div><b>Please reply by Saturday, Dec 20</b><span>So we know how much food to make</span></div></div>
   </section>
 
   <form class="card" id="rsvp" novalidate>
@@ -122,15 +122,6 @@
         <button type="button" id="minus" aria-label="Fewer">−</button>
         <input type="number" id="count" value="2" min="1" max="12" inputmode="numeric">
         <button type="button" id="plus" aria-label="More">+</button>
-      </div>
-
-      <label class="field">Which night works?</label>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="night" value="Either night works"> <div>Either night 👍<small>Easiest for us to plan around!</small></div></label>
-        <label class="choice"><input type="radio" name="night" value="Saturday Jan 2 only"> <div>Saturday, Jan 2 only</div></label>
-        <label class="choice"><input type="radio" name="night" value="Sunday Jan 3 only"> <div>Sunday, Jan 3 only</div></label>
-        <label class="choice"><input type="radio" name="night" value="Prefer Saturday, but Sunday OK"> <div>Prefer Saturday, Sunday OK</div></label>
-        <label class="choice"><input type="radio" name="night" value="Prefer Sunday, but Saturday OK"> <div>Prefer Sunday, Saturday OK</div></label>
       </div>
     </div>
 
@@ -167,14 +158,12 @@
   function buildMessage() {
     const name = $("name").value.trim();
     const coming = document.querySelector('input[name=coming]:checked').value;
-    const night = document.querySelector('input[name=night]:checked');
     const note = $("note").value.trim();
     if (!name) return { error: "Please add your name." };
     let msg = "🎂 RSVP for Bethany's 50th\n" + name + ": ";
     if (coming === "yes") {
-      if (!night) return { error: "Please pick which night works." };
       const n = Math.max(1, +count.value || 1);
-      msg += "YES, " + n + (n === 1 ? " person" : " people") + "\nNight: " + night.value;
+      msg += "YES, " + n + (n === 1 ? " person" : " people");
     } else {
       msg += "Can't make it";
     }
@@ -183,7 +172,7 @@
       name,
       coming: coming === "yes" ? "Yes" : "No",
       people: coming === "yes" ? Math.max(1, +count.value || 1) : 0,
-      night: coming === "yes" ? night.value : "",
+      night: "",
       note,
     };
     return { msg, data };
